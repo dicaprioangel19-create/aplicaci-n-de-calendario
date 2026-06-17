@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeOS</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- BOTÓN MENÚ -->
+    <button id="menuToggle" class="menu-toggle">
+        ☰
+    </button>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+
+        <div class="logo">
+            <h2>LifeOS</h2>
+        </div>
+
+        <nav>
+
+            <button class="nav-item active" data-page="dashboard">
+                Dashboard
+            </button>
+
+            <button class="nav-item" data-page="notion">
+                Notion
+            </button>
+
+        </nav>
+
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="main-content">
+
+        <!-- DASHBOARD -->
+        <section id="dashboardPage" class="page active-page">
+
+            <header class="page-header">
+
+                <h1>Dashboard</h1>
+
+                <div class="view-selector">
+
+                    <button class="view-btn active">
+                        Día
+                    </button>
+
+                    <button class="view-btn">
+                        3 días
+                    </button>
+
+                    <button class="view-btn">
+                        Semana
+                    </button>
+
+                    <button class="view-btn">
+                        Mes
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- FECHA -->
+            <section class="card">
+
+                <h2>Fecha</h2>
+
+                <input
+                    type="date"
+                    id="selectedDate"
+                >
+
+            </section>
+
+            <!-- RESUMEN -->
+            <section class="stats-grid">
+
+                <div class="card">
+
+                    <h3>Tiempo ocupado</h3>
+
+                    <p id="occupiedTime">
+                        0h 00m
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Tiempo libre</h3>
+
+                    <p id="freeTime">
+                        0h 00m
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- ACTIVIDADES -->
+            <section class="card">
+
+                <h2>
+                    Actividades del día
+                </h2>
+
+                <div id="activitiesList">
+
+                    <p class="empty-message">
+                        No hay actividades calculadas.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- TIMELINE -->
+            <section class="card">
+
+                <h2>
+                    Línea de tiempo
+                </h2>
+
+                <div id="timelineContainer">
+
+                    <p class="empty-message">
+                        No hay eventos para mostrar.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- NOTION -->
+        <section id="notionPage" class="page">
+
+            <header class="page-header">
+
+                <h1>
+                    Notion
+                </h1>
+
+                <button id="addAutomationBtn">
+
+                    + Nueva Automatización
+
+                </button>
+
+            </header>
+
+            <!-- TABLA -->
+            <div class="notion-table-container">
+
+                <table id="automationTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Nombre</th>
+
+                            <th>Categoría</th>
+
+                            <th>Días</th>
+
+                            <th>Hora Inicio</th>
+
+                            <th>Hora Fin</th>
+
+                            <th>Activo</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="automationTableBody">
+
+                        <!-- JavaScript llenará esto -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- SCRIPTS -->
+
+    <script src="data/defaultData.js"></script>
+
+    <script src="js/storage.js"></script>
+
+    <script src="js/routines.js"></script>
+
+    <script src="js/scheduler.js"></script>
+
+    <script src="js/timeline.js"></script>
+
+    <script src="js/projects.js"></script>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
